@@ -14,8 +14,8 @@ public class Server {
     private static boolean isAuctionOpen = true;
 
     public static void main(String[] args) throws IOException {
-        ServerSocket serverSocket = new ServerSocket(PORT);
-        System.out.println("--- AUCTION SERVER STARTED ---");
+        ServerSocket serverSocket = new ServerSocket(6000);
+        System.out.println(" AUCTION SERVER STARTED ");
         System.out.println("Item: " + ITEM_NAME + " | Min Price: LKR " + highestBid);
         System.out.println("Type 'END' and press Enter to close the auction.");
 

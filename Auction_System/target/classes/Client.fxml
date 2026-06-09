@@ -4,28 +4,51 @@
 <?import javafx.scene.control.Label?>
 <?import javafx.scene.control.TextArea?>
 <?import javafx.scene.control.TextField?>
-<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
 <?import javafx.scene.text.Font?>
 
-<AnchorPane prefHeight="450.0" prefWidth="400.0" style="-fx-background-color: #f3f3f3;" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1" fx:controller="lk.ijse.ClientController">
+<VBox prefHeight="480.0" prefWidth="400.0" spacing="10" style="-fx-padding: 15; -fx-background-color: #f4f4f4;" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1" fx:controller="lk.ijse.ClientController">
     <children>
-        <Label layoutX="108.0" layoutY="14.0" text="AUCTION BIDDER">
-            <font>
-                <Font name="System Bold" size="22.0" />
-            </font>
-        </Label>
+        <HBox alignment="CENTER_LEFT">
+            <children>
+                <Label fx:id="lblUser" text="User: ">
+                    <font>
+                        <Font name="System Bold" size="14.0" />
+                    </font>
+                </Label>
+                <Region HBox.hgrow="ALWAYS" />
+                <Button fx:id="btnQuit" onAction="#btnQuitOnAction" text="Disconnect" />
+            </children>
+        </HBox>
 
-        <TextField fx:id="txtName" layoutX="25.0" layoutY="84.0" prefHeight="35.0" prefWidth="350.0" promptText="Enter Your Name" />
+        <VBox alignment="CENTER" spacing="5" style="-fx-background-color: #ffffff; -fx-border-color: #ddd; -fx-padding: 10;">
+            <children>
+                <Label fx:id="lblItem" text="Item: Loading...">
+                    <font>
+                        <Font name="System Bold" size="18.0" />
+                    </font>
+                </Label>
+                <Label fx:id="lblHighBid" text="Highest Bid: LKR 0.0" textFill="#5b9a78">
+                    <font>
+                        <Font name="System Bold" size="15.0" />
+                    </font>
+                </Label>
+            </children>
+        </VBox>
 
-        <TextField fx:id="txtBidAmount" layoutX="25.0" layoutY="138.0" prefHeight="35.0" prefWidth="250.0" promptText="Enter Bid Amount ($)" />
+        <TextArea fx:id="txtArea" editable="false" prefHeight="220.0" style="-fx-font-family: 'Monospaced';" wrapText="true" />
 
-        <Button layoutX="285.0" layoutY="138.0" mnemonicParsing="false" onAction="#btnPlaceBidOnAction" prefHeight="35.0" prefWidth="90.0" text="PLACE BID" textFill="#252121">
-            <font>
-                <Font name="System Bold" size="12.0" />
-            </font>
-        </Button>
-
-        <TextArea fx:id="txtArea" editable="false" layoutX="25.0" layoutY="229.0" prefHeight="197.0" prefWidth="350.0" wrapText="true" />
-        <Label layoutX="25.0" layoutY="203.0" text="Bid History:" textFill="#7f8c8d" />
+        <HBox spacing="10">
+            <children>
+                <TextField fx:id="txtAmount" prefHeight="35.0" promptText="Bid Amount" HBox.hgrow="ALWAYS" />
+                <Button fx:id="btnBid" onAction="#btnBidOnAction" prefHeight="35.0" prefWidth="100.0" style="-fx-text-fill: black;" text="Place Bid">
+                    <font>
+                        <Font name="System Bold" size="12.0" />
+                    </font>
+                </Button>
+            </children>
+        </HBox>
     </children>
-</AnchorPane>
+</VBox>

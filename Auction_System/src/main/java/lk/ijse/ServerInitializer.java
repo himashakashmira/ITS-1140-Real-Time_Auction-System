@@ -1,9 +1,13 @@
 package lk.ijse;
 
-import javafx.application.Application;
+import java.io.IOException;
 
 public class ServerInitializer {
     public static void main(String[] args) {
-        Application.launch(Server.class, args);
+        try {
+            Server.main(args);
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
     }
 }
