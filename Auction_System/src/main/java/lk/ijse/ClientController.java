@@ -1,56 +1,91 @@
 package lk.ijse;
 
-import jdk.net.Sockets;
+import javafx.application.Platform;
+import javafx.event.ActionEvent;
+import javafx.fxml.FXML;
+import javafx.scene.control.*;
+
+import java.io.*;
+import java.net.Socket;
+import java.util.Optional;
 
 public class ClientController {
-    Document eke tiyenne me tika. mata meke widyata ona
+    @FXML
+    private Label lblUser, lblItem, lblHighBid;
+    @FXML
+    private TextArea txtArea;
+    @FXML
+    private TextField txtAmount;
+    @FXML
+    private Button btnBid, btnQuit;
 
-    System Overview
-    1.The Server runs as a console application, manages the aution state, and communicates with all connected clients.
-        2.each cients runs a JavaFX GUI allowing a bidder to join with a username, view live bid updates, and place their own bids.
-        3.the server validates each bid (must be higher than the current highest bid) and broadcasts the result to all clients.
-    4.when the aution ends(via a server command), the server announces the winner to all clients.
+    private DataInputStream dis;
+    private DataOutputStream dos;
+    private String username;
 
+    public void initialize() {
+        TextInputDialog dialog = new TextInputDialog("User");
+        dialog.setTitle("Auction Join");
+        dialog.setHeaderText("Enter Username:");
+        Optional<String> result = dialog.showAndWait();
+        username = result.orElse("Guest");
+        lblUser.setText("User: " + username);
 
-    Feature Breakdown
-            1.Server(Console Application)
-        use server socket to listen on port 6000
-    Accept multiple simultaneous client connections
-    for each client, spawn a dedicated client handler thread
-    maintain shared auction state:
-    Item name(hardcoded, e.g- "vintage watch"),
-        Starting price (e.g- LKR 5,000),
-            Current highest bid and the bidder who placed
+        new Thread(() -> {
+            try {
+                Socket socket = new Socket("localhost", 6000);
+                dis = new DataInputStream(socket.getInputStream());
+                dos = new DataOutputStream(socket.getOutputStream());
 
-            On  receving a bid form a client:
-    If the bid > current highest bid: accept it,update state, broadcast to all clients
-            If the bid <= current highest bid: reject it, notify only clients
+                dos.writeUTF("JOIN|" + username);
 
-            Server operater can type END in the console to close the aution and broadcast the winner.
+                while (true) {
+                    String msg = dis.readUTF();
+                    String[] data = msg.split("\\|");
 
-    display server logs for: client connections, bids recived (valid/invalid), disconnections, and aution end.
+                    Platform.runLater(() -> {
+                        if (data[0].equals("START")) {
+                            lblItem.setText("Item: " + data[1]);
+                            lblHighBid.setText("Highest Bid: LKR " + data[2] + " (" + data[3] + ")");
+                        } else if (data[0].equals("UPDATE")) {
+                            lblHighBid.setText("Highest Bid: LKR " + data[1] + " (" + data[2] + ")");
+                            txtArea.appendText(">>> New high bid: LKR " + data[1] + " by " + data[2] + "\n");
+                        } else if (data[0].equals("REJECT")) {
+                            txtArea.appendText("[REJECT] " + data[1] + "\n");
+                        } else if (data[0].equals("FINISH")) {
+                            txtArea.appendText("\n--- AUCTION CLOSED ---\nWinner: " + data[1] + " (LKR " + data[2] + ")\n");
+                            btnBid.setDisable(true);
+                            txtAmount.setDisable(true);
+                        }
+                    });
+                }
+            } catch (Exception e) {
+                Platform.runLater(() -> txtArea.appendText("Connection error.\n"));
+            }
+        }).start();
+    }
 
+    @FXML
+    void btnBidOnAction(ActionEvent event) {
+        try {
+            String val = txtAmount.getText();
+            if (!val.isEmpty()) {
+                dos.writeUTF("BID|" + val);
+                dos.flush();
+                txtAmount.clear();
+            }
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+    }
 
-    2. client(java FX application)
-        On lanch, prompt the user for a username and server IP(local host is acceptable).
-    connect to the server using TCP Sockets on port 6000.
-    Once connected display:
-    Item name and starting Price
-    Current highest bid (Updates live as bids come in)
-        A Scrollable Text area showing the bid history
-            A text field and 'place bid' button to submit a bid amount
-
-            If a bid is rejected, display a clear error message in the Text area
-    when the aution ends, display the winner announcement prominently and disable the bid input.
-        provide a'Disconect' button to safely leave the getAution
-
-            Recomended UI layout
-    Top Bar - Username label + Disconnect button
-            Info Panel - Item Name | Current Highest bid(auto-updating label)
-        Center - Text Area (Scrollable) - live bid history feed
-            Bottom - TextField for bid amount + 'Place bid' button
-
-    public communicates getWith() {
-        return with;
+    @FXML
+    void btnQuitOnAction(ActionEvent event) {
+        try {
+            dos.writeUTF("EXIT");
+            System.exit(0);
+        } catch (Exception e) {
+            System.exit(0);
+        }
     }
 }
