@@ -12,6 +12,7 @@ import java.net.Socket;
 import java.util.Optional;
 
 public class ClientController {
+
     @FXML
     private Label lblUsername, lblItem, lblHighBid;
     @FXML
