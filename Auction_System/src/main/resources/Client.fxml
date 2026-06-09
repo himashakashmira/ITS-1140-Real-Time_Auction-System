@@ -1,4 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
+
 <?import javafx.scene.control.*?>
 <?import javafx.scene.layout.*?>
 <?import javafx.scene.text.*?>
@@ -7,7 +8,11 @@
     <children>
         <HBox alignment="CENTER_LEFT">
             <children>
-                <Label fx:id="lblUsername" text="Username: " Font="$x1" />
+                <Label fx:id="lblUsername" text="Username: ">
+                    <font>
+                        <Font name="System Bold" size="14.0" />
+                    </font>
+                </Label>
                 <Region HBox.hgrow="ALWAYS" />
                 <Button onAction="#btnDisconnectOnAction" text="Disconnect" />
             </children>
@@ -16,10 +21,14 @@
         <VBox alignment="CENTER" spacing="5" style="-fx-border-color: #ccc; -fx-padding: 10;">
             <children>
                 <Label fx:id="lblItem" text="Item Name">
-                    <font><Font name="System Bold" size="18.0" /></font>
+                    <font>
+                        <Font name="System Bold" size="18.0" />
+                    </font>
                 </Label>
                 <Label fx:id="lblHighBid" text="Highest Bid: LKR 0.0" textFill="#2d7a31">
-                    <font><Font name="System Bold" size="14.0" /></font>
+                    <font>
+                        <Font name="System Bold" size="14.0" />
+                    </font>
                 </Label>
             </children>
         </VBox>
