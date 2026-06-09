@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TextArea?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.text.Font?>
+
+<AnchorPane prefHeight="450.0" prefWidth="400.0" style="-fx-background-color: #f3f3f3;" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1" fx:controller="lk.ijse.ClientController">
+    <children>
+        <Label layoutX="108.0" layoutY="14.0" text="AUCTION BIDDER">
+            <font>
+                <Font name="System Bold" size="22.0" />
+            </font>
+        </Label>
+
+        <TextField fx:id="txtName" layoutX="25.0" layoutY="84.0" prefHeight="35.0" prefWidth="350.0" promptText="Enter Your Name" />
+
+        <TextField fx:id="txtBidAmount" layoutX="25.0" layoutY="138.0" prefHeight="35.0" prefWidth="250.0" promptText="Enter Bid Amount ($)" />
+
+        <Button layoutX="285.0" layoutY="138.0" mnemonicParsing="false" onAction="#btnPlaceBidOnAction" prefHeight="35.0" prefWidth="90.0" text="PLACE BID" textFill="#252121">
+            <font>
+                <Font name="System Bold" size="12.0" />
+            </font>
+        </Button>
+
+        <TextArea fx:id="txtArea" editable="false" layoutX="25.0" layoutY="229.0" prefHeight="197.0" prefWidth="350.0" wrapText="true" />
+        <Label layoutX="25.0" layoutY="203.0" text="Bid History:" textFill="#7f8c8d" />
+    </children>
+</AnchorPane>
